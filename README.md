@@ -30,8 +30,8 @@ El proyecto está compuesto por tres componentes principales orquestados con **D
 
 1. **Clonar el repositorio:**
 ```bash
-git clone <URL_DEL_REPOSITORIO>
-cd <NOMBRE_DEL_PROYECTO>
+git clone https://github.com/LuiggiPasacheL/interseguro-code-challenge-2026
+cd interseguro-code-challenge-2026
 
 ```
 
@@ -99,15 +99,18 @@ Abre tu navegador e ingresa a: `http://localhost:8080`
 
 ## 🛠️ Variables de Entorno
 
-Puedes personalizar la configuración modificando un archivo `.env` en la raíz del proyecto:
+Puedes personalizar la configuración modificando las variables de entorno el archivo docker-compose.yaml
 
 ```env
-PORT_GO=3000
-PORT_NODE=3001
-JWT_SECRET=super_secret_key_123
-JWT_EXPIRES_IN=24h
-NODE_ENV=production
+PORT=3000
+JWT_SECRET=${JWT_SECRET:-SECRET}
+```
 
+```env
+PORT=3001 
+NODE_ENV=${NODE_ENV:-development}
+JWT_SECRET=${JWT_SECRET:-SECRET}
+JWT_EXPIRES_IN=${JWT_EXPIRES_IN:-24h}
 ```
 
 ---
