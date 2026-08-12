@@ -1,6 +1,7 @@
 require('dotenv').config();
 
 const express = require('express');
+const cors = require('cors');
 const matrixController = require('./src/controllers/matrix');
 const authMiddleware = require('./src/middlewares/auth')
 const authController = require('./src/controllers/auth')
@@ -8,6 +9,7 @@ const app = express();
 const PORT = process.env.PORT || 3001;
 
 app.use(express.json());
+app.use(cors());
 
 app.post('/auth/login', authController.login);
 app.post('/auth/register', authController.register);
