@@ -14,7 +14,6 @@ FROM scratch AS runner
 
 WORKDIR /app
 
-COPY --from=builder /src/docs /app
 COPY --from=builder /app/bin/app /app/bin/app
 
 EXPOSE 3000
